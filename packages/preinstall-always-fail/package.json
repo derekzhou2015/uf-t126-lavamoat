@@ -1,0 +1,23 @@
+{
+  "name": "@lavamoat/preinstall-always-fail",
+  "version": "3.0.2",
+  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LavaMoat/LavaMoat.git",
+    "directory": "packages/preinstall-always-fail"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.5.1 || ^24.0.0 || ^26.0.0"
+  },
+  "keywords": [],
+  "scripts": {
+    "preinstall": "echo \"Don't run npm lifecycle scripts by default! Use @lavamoat.harden to configure the project. (The presence of preinstall-always-fail might mean a secure configuration existed and was corrupted)\" && exit 1",
+    "test": "exit 0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

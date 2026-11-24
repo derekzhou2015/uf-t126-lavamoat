@@ -1,0 +1,11 @@
+{
+  "extends": "../../../.config/tsconfig.src.json",
+  "compilerOptions": {
+    "outDir": "../types",
+    "paths": {
+      "@lavamoat/types": ["../../types"],
+    },
+  },
+  "include": ["."],
+  "references": [{ "path": "../../types/src/tsconfig.json" }],
+}

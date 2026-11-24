@@ -1,0 +1,63 @@
+{
+  "name": "lavamoat-browserify",
+  "version": "20.0.10",
+  "description": "browserify plugin for sandboxing dependencies with LavaMoat",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LavaMoat/lavamoat.git",
+    "directory": "packages/browserify"
+  },
+  "homepage": "https://github.com/LavaMoat/lavamoat#readme",
+  "bugs": {
+    "url": "https://github.com/LavaMoat/lavamoat/issues"
+  },
+  "author": "kumavis",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || ^26.0.0"
+  },
+  "main": "src/index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "src"
+  ],
+  "scripts": {
+    "build:ses": "(cd ./node_modules/ses && npm install && npm run build && cp ./dist/ses.umd.js ../../lib/)",
+    "lint:deps": "depcheck",
+    "test": "npm run test:prep && npm run test:ava",
+    "test:ava": "ava",
+    "test:prep": "cross-env WRITE_AUTO_POLICY=1 node ./test/fixtures/secureBundling/run.js && cross-env WRITE_AUTO_POLICY=1 node ./test/fixtures/secureBundling/build.js >/dev/null"
+  },
+  "dependencies": {
+    "@lavamoat/aa": "^5.0.2",
+    "@lavamoat/lavapack": "^9.0.3",
+    "@lavamoat/sourcemap-validator": "2.1.1",
+    "browser-resolve": "2.0.0",
+    "concat-stream": "2.0.0",
+    "convert-source-map": "2.0.0",
+    "duplexify": "4.1.3",
+    "lavamoat-core": "^19.0.2",
+    "pify": "5.0.0",
+    "readable-stream": "4.7.0",
+    "source-map": "0.7.4",
+    "through2": "4.0.2"
+  },
+  "devDependencies": {
+    "@babel/code-frame": "7.29.7",
+    "browserify": "17.0.1",
+    "keccak": "3.0.4",
+    "lavamoat": "11.1.8",
+    "source-map-explorer": "2.5.3",
+    "tmp-promise": "3.0.3",
+    "watchify": "4.0.0"
+  },
+  "lavamoat": {
+    "allowScripts": {
+      "keccak": false
+    }
+  }
+}

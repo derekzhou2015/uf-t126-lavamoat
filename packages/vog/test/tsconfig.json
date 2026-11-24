@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "erasableSyntaxOnly": true,
+    "module": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
+    "exactOptionalPropertyTypes": true,
+    "strict": true,
+    "stripInternal": true,
+    "target": "esnext",
+    "verbatimModuleSyntax": true,
+    "rootDir": ".."
+  },
+  "extends": "../../../.config/tsconfig.test.json",
+  "include": ["*.ts", "../src/*.ts"]
+}

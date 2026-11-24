@@ -1,0 +1,13 @@
+{
+  "name": "hello",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "this code actually runs",
+  "private": true,
+  "scripts": {
+    "start": "npx snapshot-fs ../../json-fixture/native.json"
+  },
+  "dependencies": {
+    "hello-world": "0.0.0"
+  }
+}

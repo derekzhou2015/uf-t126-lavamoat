@@ -1,0 +1,93 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  description: 'Renovate config for LavaMoat monorepo',
+  extends: [
+    'config:js-app', // everything gets pinned except peer deps (plus a bunch of other reasonable defaults)
+    'group:definitelyTyped', // groups all `@types/*` packages together
+    'helpers:pinGitHubActionDigests', // pins SHAs of GitHub actions
+    ':enableVulnerabilityAlerts', // enables GitHub vulnerability alerts
+    ':semanticCommits', // use semantic commits
+    'group:linters', // group lint-related packages together
+    'workarounds:typesNodeVersioning', // tracks node versions from engines field in package.json for @types/node,
+    'helpers:disableTypesNodeMajor', // disable major updates for @types/node. TODO: we will need to do this manually when dropping v18
+  ],
+  schedule: '* 0-6 * * *', // run things only during 0-6am UTC
+  // providing this overrides `:ignoreModulesAndTests` which comes in thru `config:js-app` via `config:recommended`
+  ignorePaths: [
+    '**/node_modules/**',
+    '**/example*/**',
+    '**/fixture*/**',
+    'packages/*/test/**',
+  ],
+  packageRules: [
+    {
+      matchManagers: ['npm'],
+      // as long as we use CJS, everything owned by @sindresorhus should be in this list
+      matchPackageNames: [
+        // Missing support for LavaMoat supported major Node.js version(s)
+        'copy-webpack-plugin',
+        'espree',
+
+        // ESM-only packages
+        '@types/wrap-ansi',
+        'chalk',
+        'conf',
+        'del',
+        'delay',
+        'env-paths',
+        'execa',
+        'figures',
+        'find-up',
+        'get-port',
+        'get-stream',
+        'globby',
+        'got',
+        'inquirer',
+        'log-symbols',
+        'open',
+        'ora',
+        'p-ify',
+        'p-limit',
+        'p-retry',
+        'pkg-dir',
+        'read-pkg',
+        'strip-ansi',
+        'supports-color',
+        'term-size',
+        'terminal-link',
+        'vinyl-paths',
+        'wrap-ansi',
+        'write-pkg',
+      ],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
+      matchManagers: ['npm'],
+      matchPackageNames: ['@endo/*', 'ses'],
+      groupName: 'endo',
+    },
+    {
+      matchManagers: ['github-actions'],
+      matchPackageNames: [
+        'zizmorcore/zizmor-action',
+        'ghcr.io/zizmorcore/zizmor',
+      ],
+      groupName: 'zizmor',
+    },
+    {
+      // this causes updates to the zizmor docker tag (version) to wait for 3
+      // days. updating the docker tag _before_ the action is updated makes the
+      // action fail because it doesn't yet know about the tag.
+      matchManagers: ['github-actions'],
+      matchPackageNames: ['ghcr.io/zizmorcore/zizmor'],
+      minimumReleaseAge: '3 days',
+    },
+    {
+      // group up memfs and snapshot-related packages
+      matchManagers: ['npm'],
+      matchPackageNames: ['memfs', '@jsonjoy.com/*'],
+      groupName: 'memfs',
+    },
+  ],
+}

@@ -1,0 +1,13 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.prettier": "explicit"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.insertFinalNewline": false,
+  "prettier.useEditorConfig": true,
+  "search.exclude": {
+    "**/packages/*/dist/**": true,
+    "**/packages/*/types/**": true
+  }
+}

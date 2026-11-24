@@ -1,0 +1,48 @@
+{
+  "name": "lavamoat-tofu",
+  "version": "9.1.1",
+  "description": "This is the TOFU (trust-on-first-use) static analysis tool used by LavaMoat to automatically generate useable config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LavaMoat/lavamoat.git",
+    "directory": "packages/tofu"
+  },
+  "homepage": "https://github.com/LavaMoat/LavaMoat/blob/main/packages/tofu/README.md",
+  "bugs": {
+    "url": "https://github.com/LavaMoat/lavamoat/issues"
+  },
+  "author": "kumavis",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.5.1 || ^24.0.0 || ^26.0.0"
+  },
+  "main": "src/index.js",
+  "types": "./types/types.d.ts",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "lint:deps": "depcheck",
+    "test": "ava"
+  },
+  "peerDependencies": {
+    "lavamoat-core": ">15.4.0"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.7",
+    "@babel/traverse": "7.29.7",
+    "@babel/types": "7.29.7",
+    "@lavamoat/types": "^2.0.1",
+    "@types/babel__traverse": "7.28.0",
+    "type-fest": "4.41.0"
+  },
+  "devDependencies": {
+    "deep-equal": "2.2.3"
+  },
+  "ava": {
+    "files": [
+      "test/*.spec.js"
+    ],
+    "timeout": "30s"
+  }
+}

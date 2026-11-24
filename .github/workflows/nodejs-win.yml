@@ -1,0 +1,43 @@
+name: Windows Tests
+on:
+  push:
+    branches:
+      - main # limit to main, because pushes to pull-requested branches are triggered below
+  pull_request:
+    # any pull request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility-test-windows:
+    name: Test Windows compatibility
+    runs-on: windows-latest
+    env:
+      FORCE_COLOR: '1'
+      TEST_WORKSPACES: >-
+        --workspace=packages/aa
+        --workspace=packages/allow-scripts
+        --workspace=packages/core
+        --workspace=packages/lavapack
+        --workspace=packages/preinstall-always-fail
+        --workspace=packages/tofu
+        --workspace=packages/yarn-plugin-allow-scripts
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: $/.github/actions/prepare
+        with:
+          shell: pwsh
+      - name: Build & Test
+        uses: $/.github/actions/test
+        with:
+          shell: pwsh
+          workspaces: ${{ env.TEST_WORKSPACES }}

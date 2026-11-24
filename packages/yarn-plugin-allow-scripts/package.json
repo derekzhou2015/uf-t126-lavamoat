@@ -1,0 +1,28 @@
+{
+  "name": "@lavamoat/yarn-plugin-allow-scripts",
+  "version": "1.0.0",
+  "description": "A Yarn plugin for running `@lavamoat/allow-scripts` after install",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LavaMoat/LavaMoat.git",
+    "directory": "packages/yarn-plugin-allow-scripts"
+  },
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": "^22.5.1 || ^24.0.0 || ^26.0.0",
+    "yarn": "^3.1.1"
+  },
+  "main": "./sources/index.ts",
+  "scripts": {
+    "build": "builder build plugin",
+    "rebuild": "npm run build",
+    "test": "exit 0"
+  },
+  "dependencies": {
+    "@yarnpkg/builder": "4.2.3",
+    "@yarnpkg/cli": "4.17.1",
+    "@yarnpkg/core": "4.9.0",
+    "clipanion": "3.2.1"
+  }
+}

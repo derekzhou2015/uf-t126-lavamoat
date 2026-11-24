@@ -1,0 +1,12 @@
+{
+  "resources": {
+    "<root>": {
+      "packages": {}
+    },
+    "browserify>process": {
+      "globals": {
+        "clearTimeout": false
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "../../.config/tsconfig.src.json",
+  "include": ["src", "src/ENUM.json"],
+  "compilerOptions": {
+    "lib": ["es2022"],
+    "resolveJsonModule": true,
+    "checkJs": true,
+    "rootDir": "src",
+    "outDir": "types",
+    "paths": {
+      "lavamoat-core": ["../core"],
+      "@lavamoat/types": ["../types"]
+    }
+  },
+  "references": [
+    { "path": "../core/tsconfig.json" },
+    { "path": "../types/tsconfig.json" }
+  ]
+}

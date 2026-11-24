@@ -1,0 +1,52 @@
+{
+  "name": "@lavamoat/aa",
+  "version": "5.0.2",
+  "description": "LavaMoat's secure package naming convention",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LavaMoat/LavaMoat.git",
+    "directory": "packages/aa"
+  },
+  "homepage": "https://github.com/LavaMoat/LavaMoat/tree/main/packages/aa",
+  "author": "LavaMoat Team",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.5.1 || ^24.0.0 || ^26.0.0"
+  },
+  "bin": {
+    "lavamoat-ls": "src/cli.js"
+  },
+  "main": "src/index.js",
+  "types": "./types/index.d.ts",
+  "directories": {
+    "test": "test"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "src",
+    "types",
+    "!*.tsbuildinfo",
+    "!tsconfig.json"
+  ],
+  "scripts": {
+    "bench": "node ./test/benchmark/index.js",
+    "lint:deps": "depcheck",
+    "test": "npm run test:run",
+    "test:run": "ava"
+  },
+  "dependencies": {
+    "resolve": "1.22.12"
+  },
+  "devDependencies": {
+    "@types/resolve": "1.20.6"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "ava": {
+    "files": [
+      "test/*.spec.js"
+    ],
+    "timeout": "30s"
+  }
+}
